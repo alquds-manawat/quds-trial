@@ -1,0 +1,40 @@
+name: Extract ZIP
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract build to root
+        run: |
+          set -euxo pipefail
+          test -f quds-trial-build.zip
+          rm -rf /tmp/extracted
+          mkdir -p /tmp/extracted
+          unzip -q quds-trial-build.zip -d /tmp/extracted
+          rm -rf /tmp/extracted/__MACOSX
+          find /tmp/extracted -name '.DS_Store' -delete
+          src=/tmp/extracted
+          if [ ! -f "$src/index.html" ]; then
+            for d in "$src"/*/; do
+              if [ -f "${d}index.html" ]; then
+                src="${d%/}"
+                break
+              fi
+            done
+          fi
+          ls -la "$src"
+          test -f "$src/index.html"
+          rm -rf "$src/.git"
+          cp -a "$src"/. ./
+          rm -f quds-trial-build.zip
+          rm -f .github/workflows/extract.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Extract trial build to root"
+          git push
