@@ -1,11 +1,11 @@
 {
-    "name": "نسخة تجريبية",
-    "short_name": "نسخة تجريبية",
+    "name": "المستر",
+    "short_name": "المستر",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "نسخة تجريبية من تطبيق إدارة المحل — نسخة محلية",
+    "description": "تطبيق المستر لإدارة المحل — نسخة تجريبية 7 أيام",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

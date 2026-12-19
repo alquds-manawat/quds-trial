@@ -14,10 +14,10 @@ const RESOURCES = {"canvaskit/chromium/canvaskit.wasm": "ea5ab288728f7200f398f60
 "canvaskit/canvaskit.js.symbols": "efc2cd87d1ff6c586b7d4c7083063a40",
 "canvaskit/skwasm.js": "ac0f73826b925320a1e9b0d3fd7da61c",
 "flutter.js": "4b2350e14c6650ba82871f60906437ea",
-"flutter_bootstrap.js": "d8f1eeefd49434d7fafeeda782394a0a",
-"index.html": "1b104d7c1de39af1d8e7f601ede0934d",
-"/": "1b104d7c1de39af1d8e7f601ede0934d",
-"main.dart.js": "84ee4789d050caf3860f3427e275e2a4",
+"flutter_bootstrap.js": "86131e466098b9edec0c8343c59d3f21",
+"index.html": "268f13c7a4ad36028c9e7c2d555585f7",
+"/": "268f13c7a4ad36028c9e7c2d555585f7",
+"main.dart.js": "45f95b53b8af42f1a5f7c439885eaec8",
 "version.json": "170b5d2e5e6e07dedb557a6c79f8d6b4",
 "assets/images/delete.json": "8e6fe386e64a8cbb7bd2224d68362686",
 "assets/images/dialog.json": "831aa67a0694d1bd87c298e4f467bf8d",
@@ -47,7 +47,7 @@ const RESOURCES = {"canvaskit/chromium/canvaskit.wasm": "ea5ab288728f7200f398f60
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
 "favicon.png": "5dcef449791fa27946b3d35ad8803796",
-"manifest.json": "a8ab2206aaaeb0565235237b81ceebbd"};
+"manifest.json": "b296949ab0c58cc244a64bbb54dc8559"};
 // The application shell files that are downloaded before a service worker can
 // start.
 const CORE = ["main.dart.js",
