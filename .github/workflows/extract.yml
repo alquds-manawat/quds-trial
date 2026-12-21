@@ -1,0 +1,36 @@
+name: Extract zip
+
+on:
+  push:
+    paths:
+      - '*.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and commit
+        run: |
+          set -e
+          ZIP=$(ls *.zip | head -n 1)
+          echo "Extracting $ZIP"
+          mkdir -p _temp_extract
+          unzip -o "$ZIP" -d _temp_extract
+          if [ $(ls _temp_extract | wc -l) -eq 1 ] && [ -d "_temp_extract/$(ls _temp_extract)" ]; then
+            SRC="_temp_extract/$(ls _temp_extract)"
+          else
+            SRC="_temp_extract"
+          fi
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '_temp_extract' ! -name '*.zip' ! -name 'README.md' ! -name 'CNAME' -exec rm -rf {} +
+          cp -r "$SRC"/. .
+          rm -rf _temp_extract "$ZIP"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update site files from build zip"
+          git push
