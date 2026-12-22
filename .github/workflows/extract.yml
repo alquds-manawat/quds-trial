@@ -1,0 +1,41 @@
+name: Extract zip
+on:
+  push:
+    paths:
+      - '*.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip and clean up
+        run: |
+          set -e
+          ZIP=$(ls *.zip | head -n1)
+          echo "Found zip: $ZIP"
+          mkdir -p /tmp/build
+          unzip -q "$ZIP" -d /tmp/build
+          echo "Extracted files:"
+          find /tmp/build -maxdepth 2 | head -n 50
+          # remove existing site files (keep .git, README.md)
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name 'README.md' -exec rm -rf {} +
+          # If zip contains a single top folder, use its contents
+          SRC=/tmp/build
+          COUNT=$(find /tmp/build -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$COUNT" -eq 1 ] && [ -d "$(find /tmp/build -mindepth 1 -maxdepth 1)" ]; then
+            SRC=$(find /tmp/build -mindepth 1 -maxdepth 1)
+          fi
+          echo "Copying from: $SRC"
+          cp -a "$SRC"/. .
+          ls -la
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --quiet || git commit -m "Update site files from build zip"
+          git push
