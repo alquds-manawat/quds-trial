@@ -1,0 +1,32 @@
+name: Extract zip
+on:
+  push:
+    paths: ['**.zip']
+permissions:
+  contents: write
+jobs:
+  extract:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and deploy
+        run: |
+          shopt -s nullglob
+          for z in *.zip; do
+            echo "Extracting $z"
+            mkdir -p /tmp/build
+            unzip -o "$z" -d /tmp/build
+            rm "$z"
+          done
+          # If zip contains single folder, flatten
+          if [ $(ls -1 /tmp/build | wc -l) -eq 1 ] && [ -d "/tmp/build/$(ls /tmp/build)" ]; then
+            mv /tmp/build/*/* /tmp/build/ 2>/dev/null || true
+            mv /tmp/build/.*/ /tmp/build/ 2>/dev/null || true
+          fi
+          rsync -a --delete --exclude .git --exclude .github /tmp/build/ ./
+          git config user.name "actions-user"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Deploy build"
+          git push
